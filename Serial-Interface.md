@@ -1,1 +1,199 @@
-# 
+# Mophapp Serial Interface
+
+The communication to the phantom is binary and from the phantom is plain text.
+
+
+
+## Functional Description
+
+
+
+content type
+
+body
+
+
+
+### Serial In Binary Message Format
+
+| byte         | word            | ...  | word            |
+| ------------ | --------------- | ---- | --------------- |
+| Control Byte | position data 0 |      | position data n |
+
+#### Control Byte
+
+| 7 - 3  | 2 - 0 |
+| -------- | ------- |
+| mode bits | command bits |
+
+#### Command Bits Definition
+
+| 2 | 1 | 0 | Name | Description |
+| -- | -- | ---- | ----- | ----- |
+| 0    | 0    | 0    | reserved | ignored |
+| 0 | 0 | 1 | softdkb | D7 - D3 interpreted as described below. |
+| 0 | 1 | 0 | abspos | D7 - D3 interpreted as described below. |
+| 0 | 1 | 1 | freemem | Sends \|Kn\|, whereas n is the free memory in bytes. |
+| 1 | 0 | 0 | sync | Sends "Synced". |
+| 1 | 0 | 1 | future | not used |
+| 1 | 1 | 0 | future | not used |
+| 1 | 1 | 1 | future | not used |
+
+ 
+
+#### SoftDKb
+
+The SoftDBb is an emulation of the GRIS5A DKb control hardware which is built with a 32 bit shift register. The order is as the buttons are wired to the shift registers on the DKb.
+
+| Dec  | Hex  | 7    | 6    | 5    | 4    | 3    | Name | Description        |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------------------ |
+| 161  | A1   | 1    | 0    | 1    | 0    | 0    | FRM  | Mode Remote        |
+| 169  | A9   | 1    | 0    | 1    | 0    | 1    | FPS  | Mode Preset        |
+| 177  | B1   | 1    | 0    | 1    | 1    | 0    | FMM  | Mode Manual Motion |
+| 185  | B9   | 1    | 0    | 1    | 1    | 1    | FCA  | Mode Calibration   |
+
+
+
+##### Mode Manual Motion
+
+| Dec | Hex | 7    | 6    | 5    | 4    | 3    | Name GRIS5A | Description GRIS5A     | Name No2 | Desc. No2 |
+| ------------ | -------------- | ---- | ---- | ---- | ---- | ---- | ---- | ----------------------- | ----------------------- | ----------------------- |
+| 1            | 01         | 0    | 0    | 0    | 0    | 0    | GAL  | Gating Left step        | GL | . |
+| 9 | 09 | 0    | 0    | 0    | 0    | 1    | GAT  | Gating Top step         | GT       | . |
+| 17 | 11 | 0    | 0    | 0    | 1    | 0    | GAB  | Gating Bottom step      | GB   | .     |
+| 25 | 19 | 0    | 0    | 0    | 1    | 1    | GAR  | Gating Right step       | GR  | .      |
+| 33 | 21 | 0    | 0    | 1    | 0    | 0    | FP7  | step size 7             | .            | .            |
+| 41 | 29 | 0    | 0    | 1    | 0    | 1    | FP6  | step size 6             | .            | .            |
+| 49 | 31 | 0    | 0    | 1    | 1    | 0    | FP5  | step size 5             | .            | .            |
+| 57 | 39 | 0    | 0    | 1    | 1    | 1    | FP8  | step size 8             | .            | .            |
+| 65 | 41 | 0    | 1    | 0    | 0    | 0    | RLB  | Right Lower Bottom step | RB | Right Bottom step |
+| 73 | 49 | 0    | 1    | 0    | 0    | 1    | RLR  | Right Lower Right step  | RR | Right Right step |
+| 81 | 51 | 0    | 1    | 0    | 1    | 0    | RLL  | Right Lower Left step   | RL | Right Left Step |
+| 89 | 59 | 0    | 1    | 0    | 1    | 1    | RLT  | Right Lower Top step    | RT  | Right Top step |
+| 97 | 61 | 0    | 1    | 1    | 0    | 0    | RUR  | Right Upper Right step  |  | not used |
+| 105 | 69 | 0    | 1    | 1    | 0    | 1    | RUL  | Right Upper Left step   |  | not used |
+| 113 | 71 | 0    | 1    | 1    | 1    | 0    | RUT  | Right Upper Top step    |  | not used |
+| 121 | 79 | 0    | 1    | 1    | 1    | 1    | RUB  | Right Upper Bottom step |  | not used |
+| 129 | 81 | 1    | 0    | 0    | 0    | 0    | FP4  | step size 4             | .            | .            |
+| 137 | 89 | 1    | 0    | 0    | 0    | 1    | FP3  | step size 3             | .            | .            |
+| 145 | 91 | 1    | 0    | 0    | 1    | 0    | FP2  | step size 2             | .            | .            |
+| 153 | 99 | 1    | 0    | 0    | 1    | 1    | FP1  | step size 1             | .            | .            |
+| 161 | A1 | 1    | 0    | 1    | 0    | 0    | FRM  | Mode Remote             | .            | .            |
+| 169 | A9 | 1    | 0    | 1    | 0    | 1    | FPS  | Mode Preset             | ,            | ,            |
+| 193 | C1 | 1    | 1    | 0    | 0    | 0    | LLB  | Left Lower Bottom       | LB    | Left Bottom step |
+| 201 | C9 | 1    | 1    | 0    | 0    | 1    | LLR  | Left Lower Right        | LR      | Left Right step |
+| 209 | D1 | 1    | 1    | 0    | 1    | 0    | LLL  | Left Lower Left         | LL       | Left Left step |
+| 217 | D9 | 1    | 1    | 0    | 1    | 1    | LLT  | Left Lower Top          | LT        | Left Top step |
+| 225 | E1 | 1    | 1    | 1    | 0    | 0    | LUR  | Left Upper Right        |         | not used |
+| 233 | E9 | 1    | 1    | 1    | 0    | 1    | LUL  | Left Upper Left         |          | not used |
+| 241 | F1 | 1    | 1    | 1    | 1    | 0    | LUT  | Left Upper Top          |           | not used  |
+| 249 | F9 | 1    | 1    | 1    | 1    | 1    | LUB  | Left Upper Bottom       |        | not used |
+
+##### Mode Preset
+
+| Dec | Hex | 7   | 6   | 5   | 4   | 3   | Name | Description        |
+| ------------ | -------------- | ---- | ---- | ---- | ---- | ---- | ---- | ------------------ |
+| 33 | 21 | 0    | 0    | 1    | 0    | 0    | FP7  | Preset 7           |
+| 41 | 29 | 0    | 0    | 1    | 0    | 1    | FP6  | Preset 6           |
+| 49 | 31 | 0    | 0    | 1    | 1    | 0    | FP5  | Preset 5           |
+| 57 | 39 | 0    | 0    | 1    | 1    | 1    | FP8  | Preset 8           |
+| 129 | 81 | 1    | 0    | 0    | 0    | 0    | FP4  | Preset 4           |
+| 137 | 89 | 1    | 0    | 0    | 0    | 1    | FP3  | Preset 3           |
+| 145 | 91 | 1    | 0    | 0    | 1    | 0    | FP2  | Preset 2           |
+| 153 | 99 | 1    | 0    | 0    | 1    | 1    | FP1  | Preset 1           |
+| 161 | A1 | 1    | 0    | 1    | 0    | 0    | FRM  | Mode Remote        |
+| 177 | B1 | 1    | 0    | 1    | 1    | 0    | FMM  | Mode Manual Motion |
+
+##### Mode Remote
+
+| Register No. | Register (hex) | D7   | D6   | D5   | D4   | D3   | Name | Description        |
+| ------------ | -------------- | ---- | ---- | ---- | ---- | ---- | ---- | ------------------ |
+| 169 | A9 | 1    | 0    | 1    | 0    | 1    | FPS  | Mode Preset        |
+| 177 | B1 | 1    | 0    | 1    | 1    | 0    | FMM  | Mode Manual Motion |
+| 185 | B9 | 1    | 0    | 1    | 1    | 1    | FCA  | Mode Calibration   |
+
+##### Mode Calibration
+
+| Dec  | Hex  | 7    | 6    | 5    | 4    | 3    | Name GRIS5A | Description GRIS5A      | Name No2 | Desc. No2         |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----------- | ----------------------- | -------- | ----------------- |
+| 1    | 01   | 0    | 0    | 0    | 0    | 0    | GAL         | Gating Left step        | GL       | .                 |
+| 9    | 09   | 0    | 0    | 0    | 0    | 1    | GAT         | Gating Top step         | GT       | .                 |
+| 17   | 11   | 0    | 0    | 0    | 1    | 0    | GAB         | Gating Bottom step      | GB       | .                 |
+| 25   | 19   | 0    | 0    | 0    | 1    | 1    | GAR         | Gating Right step       | GR       | .                 |
+| 33   | 21   | 0    | 0    | 1    | 0    | 0    | FP7         | step size 7             | .        | .                 |
+| 41   | 29   | 0    | 0    | 1    | 0    | 1    | FP6         | step size 6             | .        | .                 |
+| 49   | 31   | 0    | 0    | 1    | 1    | 0    | FP5         | step size 5             | .        | .                 |
+| 57   | 39   | 0    | 0    | 1    | 1    | 1    | FP8         | step size 8             | .        | .                 |
+| 65   | 41   | 0    | 1    | 0    | 0    | 0    | RLB         | Right Lower Bottom step | RB       | Right Bottom step |
+| 73   | 49   | 0    | 1    | 0    | 0    | 1    | RLR         | Right Lower Right step  | RR       | Right Right step  |
+| 81   | 51   | 0    | 1    | 0    | 1    | 0    | RLL         | Right Lower Left step   | RL       | Right Left Step   |
+| 89   | 59   | 0    | 1    | 0    | 1    | 1    | RLT         | Right Lower Top step    | RT       | Right Top step    |
+| 97   | 61   | 0    | 1    | 1    | 0    | 0    | RUR         | Right Upper Right step  |          | not used          |
+| 105  | 69   | 0    | 1    | 1    | 0    | 1    | RUL         | Right Upper Left step   |          | not used          |
+| 113  | 71   | 0    | 1    | 1    | 1    | 0    | RUT         | Right Upper Top step    |          | not used          |
+| 121  | 79   | 0    | 1    | 1    | 1    | 1    | RUB         | Right Upper Bottom step |          | not used          |
+| 129  | 81   | 1    | 0    | 0    | 0    | 0    | FP4         | step size 4             | .        | .                 |
+| 137  | 89   | 1    | 0    | 0    | 0    | 1    | FP3         | step size 3             | .        | .                 |
+| 145  | 91   | 1    | 0    | 0    | 1    | 0    | FP2         | step size 2             | .        | .                 |
+| 153  | 99   | 1    | 0    | 0    | 1    | 1    | FP1         | step size 1             | .        | .                 |
+| 193  | C1   | 1    | 1    | 0    | 0    | 0    | LLB         | Left Lower Bottom       | LB       | Left Bottom step  |
+| 201  | C9   | 1    | 1    | 0    | 0    | 1    | LLR         | Left Lower Right        | LR       | Left Right step   |
+| 209  | D1   | 1    | 1    | 0    | 1    | 0    | LLL         | Left Lower Left         | LL       | Left Left step    |
+| 217  | D9   | 1    | 1    | 0    | 1    | 1    | LLT         | Left Lower Top          | LT       | Left Top step     |
+| 225  | E1   | 1    | 1    | 1    | 0    | 0    | LUR         | Left Upper Right        |          | not used          |
+| 233  | E9   | 1    | 1    | 1    | 0    | 1    | LUL         | Left Upper Left         |          | not used          |
+| 241  | F1   | 1    | 1    | 1    | 1    | 0    | LUT         | Left Upper Top          |          | not used          |
+| 249  | F9   | 1    | 1    | 1    | 1    | 1    | LUB         | Left Upper Bottom       |          | not used          |
+
+
+
+#### Absolute Position
+
+| Dec  | Hex  | 7 - 3  | 2    | 1    | 0    | Name  | Description      |
+| ---- | ---- | ------ | ---- | ---- | ---- | ----- | ---------------- |
+|      |      | 0 - 31 | 0    | 1    | 0    | count | Number of servos |
+
+##### Position Data Word Bit
+
+| 15 - 8   | 7 - 4     | 3 - 0        |
+| -------- | --------- | ------------ |
+| position | step size | servo number |
+
+
+
+### Serial Out Plain Text Message Format
+
+The reserved message delimiting character is '|'. Text between two '|' is a command, otherwise the output is plain text.
+
+| word          | n bytes |
+| ------------- | ------- |
+| Control Bytes | text    |
+
+#### Control Bytes
+
+| byte 0       | byte 1       |
+| ------------ | ------------ |
+| Content Type | Command Char |
+
+#### Control Bytes Definition
+
+| char | char         | char array[0..3] | char | Name | Description                               |
+| ---- | ------------ | ---------------- | ---- | ---- | ----------------------------------------- |
+| '\|' | Command Char | body             | '\|' | cmd  | As described below                        |
+| else |              |                  |      | text | stream of characters until the next '\|'. |
+
+#### Command Char Definition
+
+| Command Char | Name     | Description                                                  |
+| ------------ | -------- | ------------------------------------------------------------ |
+| 'A' - 'F'    | Position | Servo No: 'A' = 0, 'B' = 1, ..., 'F' = 15. The message body contains the servo position. |
+| 'G'          | FMM      | Mode Manual Motion. The message body is empty.               |
+| 'H'          | FPS      | Mode Preset. The message body is empty.                      |
+| 'I'          | FRM      | Mode Remote. The message body is empty.                      |
+| 'J'          | FCA      | Mode Calibration. The message body is empty.                 |
+| 'K'          | freemem  | Free memory. The message body contains the free memory in bytes. |
+
+
+
+![http://creativecommons.org/licenses/by-sa/4.0/](https://i.creativecommons.org/l/by-sa/4.0/88x31.png "Creative Commons License")
+

@@ -9,3 +9,6 @@ The motion phantom application (mophapp) is the software that runs on the Arduin
 #### Serial Interface:
 [Serial Interface](https://github.com/mrstefangrimm/GRIS5A/wiki/Serial-Interface)
 
+
+
+![http://creativecommons.org/licenses/by-sa/4.0/](https://i.creativecommons.org/l/by-sa/4.0/88x31.png "Creative Commons License")
