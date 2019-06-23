@@ -6,14 +6,6 @@ The communication to the phantom is binary and from the phantom is plain text.
 
 ## Functional Description
 
-
-
-content type
-
-body
-
-
-
 ### Serial In Binary Message Format
 
 | byte         | word            | ...  | word            |
