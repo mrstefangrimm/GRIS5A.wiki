@@ -23,13 +23,13 @@ The communication to the phantom is binary and from the phantom is plain text.
 | 2 | 1 | 0 | Name | Description |
 | -- | -- | ---- | ----- | ----- |
 | 0    | 0    | 0    | reserved | ignored |
-| 0 | 0 | 1 | softdkb | D7 - D3 interpreted as described below. |
-| 0 | 1 | 0 | abspos | D7 - D3 interpreted as described below. |
-| 0 | 1 | 1 | freemem | Sends \|Kn\|, whereas n is the free memory in bytes. |
-| 1 | 0 | 0 | sync | Sends "Synced". |
+| 0 | 0 | 1 | softdkb | Bits 7 - 3 interpreted as described below. |
+| 0 | 1 | 0 | abspos | Bits 7 - 3 interpreted as described below. |
+| 0 | 1 | 1 | ext | Extended command, bits 7 - 3 interpreted as extended command. |
+| 1 | 0 | 0 | future | not used |
 | 1 | 0 | 1 | future | not used |
 | 1 | 1 | 0 | future | not used |
-| 1 | 1 | 1 | future | not used |
+| 1 | 1 | 1 | text | Text input (future) |
 
  
 
@@ -98,7 +98,7 @@ The SoftDBb is an emulation of the GRIS5A DKb control hardware which is built wi
 
 ##### Mode Remote
 
-| Register No. | Register (hex) | D7   | D6   | D5   | D4   | D3   | Name | Description        |
+| Dec | Hex | 7   | 6   | 5   | 4   | 3   | Name | Description        |
 | ------------ | -------------- | ---- | ---- | ---- | ---- | ---- | ---- | ------------------ |
 | 169 | A9 | 1    | 0    | 1    | 0    | 1    | FPS  | Mode Preset        |
 | 177 | B1 | 1    | 0    | 1    | 1    | 0    | FMM  | Mode Manual Motion |
@@ -145,11 +145,24 @@ The SoftDBb is an emulation of the GRIS5A DKb control hardware which is built wi
 | ---- | ---- | ------ | ---- | ---- | ---- | ----- | ---------------- |
 |      |      | 0 - 31 | 0    | 1    | 0    | count | Number of servos |
 
-##### Position Data Word Bit
+##### Position Data Word
 
 | 15 - 8   | 7 - 4     | 3 - 0        |
 | -------- | --------- | ------------ |
 | position | step size | servo number |
+
+
+
+#### Extended Command
+
+| Dec  | Hex  | 7    | 6    | 5    | 4    | 3    | Name | Description        |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------------------ |
+| 11 | 0B | 0    | 0    | 0    | 0   | 1    | sync | Returns "Synced". |
+| 19 | 13 | 0 | 0 | 0 | 1 | 0 | freemem | Returns \|Kn\|, whereas n is the free memory in bytes. |
+| 27 | 1B | 0 | 0 | 0 | 1 | 1 | model | Returns \|Ln\|, whereas n  is the model type. |
+| 35 | 23 | 0 | 0 | 1 | 0 | 0 | version | Returns \|Mx.y.z\|, whereas x.y.z is the version. |
+| 43 | 2B | 0 | 0 | 1 | 0 | 1 | get data | Returns \|Na,b,n1,n2,...\| |
+| 51 | 33 | 0 | 0 | 1 | 1 | 0 | put data | Reads the device data from the Serial interface |
 
 
 
@@ -184,6 +197,9 @@ The reserved message delimiting character is '|'. Text between two '|' is a comm
 | 'I'          | FRM      | Mode Remote. The message body is empty.                      |
 | 'J'          | FCA      | Mode Calibration. The message body is empty.                 |
 | 'K'          | freemem  | Free memory. The message body contains the free memory in bytes. |
+| 'L'          | model    | 1 : GRIS5A with DKb, 2 : GRIS5A w/o DKb, 3 : No2             |
+| 'M'          | version  |                                                              |
+| 'N'          | getdata  |                                                              |
 
 
 
