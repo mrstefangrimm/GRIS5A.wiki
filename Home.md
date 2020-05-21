@@ -1,13 +1,22 @@
-# Welcome to the GRIS5A wiki!
+# Welcome to the Phantom Software Platform wiki!
 
-![gris5a](https://github.com/mrstefangrimm/GRIS5A/blob/master/GRIS5A-Photo-Small-BW.png)
+The current phantoms are: Marker X-Ray Imaging Phantom (GRIS5A), Liver X-Ray Imaging Phantom (No2) and Lung X-Ray Imaging Phantom (No3).
 
-## MophX
-### mophapp
-The motion phantom application (mophapp) is the software that runs on the Arduino. The mophapp supports the GRIS5A and the No2 motion phantoms. It is communicated with over the Serial interface.
+The software platform supports all phantoms and in different [configurations](https://github.com/mrstefangrimm/GRIS5A/wiki/Configurations).
 
-#### Serial Interface:
-[Serial Interface](https://github.com/mrstefangrimm/GRIS5A/wiki/Serial-Interface)
+
+
+## Motion Phantom API
+
+The motion phantom application (mophapp) is a software that runs on a Arduino micro controller. The communication runs on the Serial interface. The commands in direction of the phantom are binary and in direction the application in ASCII. 
+
+=> [Serial Interface API](https://github.com/mrstefangrimm/GRIS5A/wiki/UART-API)
+
+## Motion Phantom Command Line (future)
+
+It shall be possible to send commands from a terminal such as xTerm. Currently the terminal can be used to receive/display the phantoms output (which is ASCII and therefore human readable).
+
+The idea currently is that the HEX values from the API commands are used. E.g. 0x23 to receive the software version.
 
 
 

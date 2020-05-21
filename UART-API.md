@@ -1,8 +1,6 @@
-# Mophapp Serial Interface
+# Mophapp Serial Interface API
 
-The communication to the phantom is binary and from the phantom is plain text.
-
-
+The communication to the phantom is binary and from the phantom is ASCII.
 
 ## Functional Description
 
