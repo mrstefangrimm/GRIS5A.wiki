@@ -106,36 +106,38 @@ The SoftDBb is an emulation of the GRIS5A DKb control hardware which is built wi
 
 ##### Mode Calibration
 
-| Dec  | Hex  | 7    | 6    | 5    | 4    | 3    | Name GRIS5A | Description GRIS5A      | Name No2 | Desc. No2         |
-| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----------- | ----------------------- | -------- | ----------------- |
-| 1    | 01   | 0    | 0    | 0    | 0    | 0    | GAL         | Gating Left step        | GL       | .                 |
-| 9    | 09   | 0    | 0    | 0    | 0    | 1    | GAT         | Gating Top step         | GT       | .                 |
-| 17   | 11   | 0    | 0    | 0    | 1    | 0    | GAB         | Gating Bottom step      | GB       | .                 |
-| 25   | 19   | 0    | 0    | 0    | 1    | 1    | GAR         | Gating Right step       | GR       | .                 |
-| 33   | 21   | 0    | 0    | 1    | 0    | 0    | FP7         | step size 7             | .        | .                 |
-| 41   | 29   | 0    | 0    | 1    | 0    | 1    | FP6         | step size 6             | .        | .                 |
-| 49   | 31   | 0    | 0    | 1    | 1    | 0    | FP5         | step size 5             | .        | .                 |
-| 57   | 39   | 0    | 0    | 1    | 1    | 1    | FP8         | step size 8             | .        | .                 |
-| 65   | 41   | 0    | 1    | 0    | 0    | 0    | RLB         | Right Lower Bottom step | RB       | Right Bottom step |
-| 73   | 49   | 0    | 1    | 0    | 0    | 1    | RLR         | Right Lower Right step  | RR       | Right Right step  |
-| 81   | 51   | 0    | 1    | 0    | 1    | 0    | RLL         | Right Lower Left step   | RL       | Right Left Step   |
-| 89   | 59   | 0    | 1    | 0    | 1    | 1    | RLT         | Right Lower Top step    | RT       | Right Top step    |
-| 97   | 61   | 0    | 1    | 1    | 0    | 0    | RUR         | Right Upper Right step  |          | not used          |
-| 105  | 69   | 0    | 1    | 1    | 0    | 1    | RUL         | Right Upper Left step   |          | not used          |
-| 113  | 71   | 0    | 1    | 1    | 1    | 0    | RUT         | Right Upper Top step    |          | not used          |
-| 121  | 79   | 0    | 1    | 1    | 1    | 1    | RUB         | Right Upper Bottom step |          | not used          |
-| 129  | 81   | 1    | 0    | 0    | 0    | 0    | FP4         | step size 4             | .        | .                 |
-| 137  | 89   | 1    | 0    | 0    | 0    | 1    | FP3         | step size 3             | .        | .                 |
-| 145  | 91   | 1    | 0    | 0    | 1    | 0    | FP2         | step size 2             | .        | .                 |
-| 153  | 99   | 1    | 0    | 0    | 1    | 1    | FP1         | step size 1             | .        | .                 |
-| 193  | C1   | 1    | 1    | 0    | 0    | 0    | LLB         | Left Lower Bottom       | LB       | Left Bottom step  |
-| 201  | C9   | 1    | 1    | 0    | 0    | 1    | LLR         | Left Lower Right        | LR       | Left Right step   |
-| 209  | D1   | 1    | 1    | 0    | 1    | 0    | LLL         | Left Lower Left         | LL       | Left Left step    |
-| 217  | D9   | 1    | 1    | 0    | 1    | 1    | LLT         | Left Lower Top          | LT       | Left Top step     |
-| 225  | E1   | 1    | 1    | 1    | 0    | 0    | LUR         | Left Upper Right        |          | not used          |
-| 233  | E9   | 1    | 1    | 1    | 0    | 1    | LUL         | Left Upper Left         |          | not used          |
-| 241  | F1   | 1    | 1    | 1    | 1    | 0    | LUT         | Left Upper Top          |          | not used          |
-| 249  | F9   | 1    | 1    | 1    | 1    | 1    | LUB         | Left Upper Bottom       |          | not used          |
+| Dec  | Hex  | 7    | 6    | 5    | 4    | 3    | Name GRIS5A | Description GRIS5A      | Name No2 | Desc. No2    | Name No3 | Desc. No3    |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ----------- | ----------------------- | -------- | ------------ | -------- | ------------ |
+| 1    | 01   | 0    | 0    | 0    | 0    | 0    | GAL         | Gating Left step        | GL       | ...          | GAL      | ...          |
+| 9    | 09   | 0    | 0    | 0    | 0    | 1    | GAT         | Gating Top step         | GT       | ...          | GAT      | ...          |
+| 17   | 11   | 0    | 0    | 0    | 1    | 0    | GAB         | Gating Bottom step      | GB       | ...          | GAB      | ...          |
+| 25   | 19   | 0    | 0    | 0    | 1    | 1    | GAR         | Gating Right step       | GR       | ...          | GAR      | ...          |
+| 33   | 21   | 0    | 0    | 1    | 0    | 0    | FP7         | step size 7             | -        | -            | -        | -            |
+| 41   | 29   | 0    | 0    | 1    | 0    | 1    | FP6         | step size 6             | -        | -            | -        | -            |
+| 49   | 31   | 0    | 0    | 1    | 1    | 0    | FP5         | step size 5             | -        | -            | -        | -            |
+| 57   | 39   | 0    | 0    | 1    | 1    | 1    | FP8         | step size 8             | -        | -            | -        | -            |
+| 65   | 41   | 0    | 1    | 0    | 0    | 0    | RLB         | Right Lower Bottom step | RB       | Right Bottom | LOB      | Lower Bottom |
+| 73   | 49   | 0    | 1    | 0    | 0    | 1    | RLR         | Right Lower Right step  | RR       | Right Right  | LOR      | Lower Right  |
+| 81   | 51   | 0    | 1    | 0    | 1    | 0    | RLL         | Right Lower Left step   | RL       | Right Left   | LOL      | Lower Left   |
+| 89   | 59   | 0    | 1    | 0    | 1    | 1    | RLT         | Right Lower Top step    | RT       | Right Top    | LOT      | Lower Top    |
+| 97   | 61   | 0    | 1    | 1    | 0    | 0    | RUR         | Right Upper Right step  | -        | -            | -        | -            |
+|      | 69   | 0    | 1    | 1    | 0    | 1    | RUL         | Right Upper Left step   | -        | -            | -        | -            |
+| 113  | 71   | 0    | 1    | 1    | 1    | 0    | RUT         | Right Upper Top step    | -        | -            | -        | -            |
+| 121  | 79   | 0    | 1    | 1    | 1    | 1    | RUB         | Right Upper Bottom step | -        | -            | -        | -            |
+| 129  | 81   | 1    | 0    | 0    | 0    | 0    | FP4         | step size 4             | -        | -            | -        | -            |
+| 137  | 89   | 1    | 0    | 0    | 0    | 1    | FP3         | step size 3             | -        | -            | -        | -            |
+| 145  | 91   | 1    | 0    | 0    | 1    | 0    | FP2         | step size 2             | -        | -            | -        | -            |
+| 153  | 99   | 1    | 0    | 0    | 1    | 1    | FP1         | step size 1             | -        | -            | -        | -            |
+| 193  | C1   | 1    | 1    | 0    | 0    | 0    | LLB         | Left Lower Bottom step  | LB       | Left Bottom  | UPB      | Upper Bottom |
+| 201  | C9   | 1    | 1    | 0    | 0    | 1    | LLR         | Left Lower Right step   | LR       | Left Right   | UPT      | Upper Right  |
+| 209  | D1   | 1    | 1    | 0    | 1    | 0    | LLL         | Left Lower Left step    | LL       | Left Left    | UPL      | Upper Left   |
+| 217  | D9   | 1    | 1    | 0    | 1    | 1    | LLT         | Left Lower Top step     | LT       | Left Top     | UPT      | Upper Top    |
+| 225  | E1   | 1    | 1    | 1    | 0    | 0    | LUR         | Left Upper Right step   | -        | -            | -        | -            |
+| 233  | E9   | 1    | 1    | 1    | 0    | 1    | LUL         | Left Upper Left step    | -        | -            | -        | -            |
+| 241  | F1   | 1    | 1    | 1    | 1    | 0    | LUT         | Left Upper Top step     | -        | -            | -        | -            |
+| 249  | F9   | 1    | 1    | 1    | 1    | 1    | LUB         | Left Upper Bottom step  | -        | -            | -        | -            |
+
+Legend: "-" : not used, "..." as already defined
 
 
 
@@ -163,6 +165,9 @@ The SoftDBb is an emulation of the GRIS5A DKb control hardware which is built wi
 | 35 | 23 | 0 | 0 | 1 | 0 | 0 | version | Returns \|Mx.y.z\|, whereas x.y.z is the version. |
 | 43 | 2B | 0 | 0 | 1 | 0 | 1 | get data | Returns \|Na,b,n1,n2,...\| |
 | 51 | 33 | 0 | 0 | 1 | 1 | 0 | put data | Reads the device data from the Serial interface |
+| 103 | 67 | 0 | 0 | 1 | 1 | 1 | startstream | Starts the stream of position data on the Serial interface |
+| 104 | 68 | 0 | 1 | 0 | 0 | 0 | stopstream | Stops the stream of position data on the Serial interface |
+| 105 | 69 | 0 | 1 | 0 | 0 | 1 | reset | Reset (restarts) the software |
 
 
 
@@ -189,17 +194,17 @@ The reserved message delimiting character is '|'. Text between two '|' is a comm
 
 #### Command Char Definition
 
-| Command Char | Name     | Description                                                  |
-| ------------ | -------- | ------------------------------------------------------------ |
-| 'A' - 'F'    | Position | Servo No: 'A' = 0, 'B' = 1, ..., 'F' = 15. The message body contains the servo position. |
-| 'G'          | FMM      | Mode Manual Motion. The message body is empty.               |
-| 'H'          | FPS      | Mode Preset. The message body is empty.                      |
-| 'I'          | FRM      | Mode Remote. The message body is empty.                      |
-| 'J'          | FCA      | Mode Calibration. The message body is empty.                 |
-| 'K'          | freemem  | Free memory. The message body contains the free memory in bytes. |
-| 'L'          | model    | 1 : GRIS5A with DKb, 2 : GRIS5A w/o DKb, 3 : No2             |
-| 'M'          | version  |                                                              |
-| 'N'          | getdata  |                                                              |
+| Command Char | Name        | Description                                                  |
+| ------------ | ----------- | ------------------------------------------------------------ |
+| 'A' - 'F'    | Position    | Servo No: 'A' = 0, 'B' = 1, ..., 'F' = 15. The message body contains the servo position. |
+| 'G'          | FMM         | Mode Manual Motion. The message body is empty.               |
+| 'H'          | FPS         | Mode Preset. The message body is empty.                      |
+| 'I'          | FRM         | Mode Remote. The message body is empty.                      |
+| 'J'          | FCA         | Mode Calibration. The message body is empty.                 |
+| 'K'          | freemem     | Free memory. The message body contains the free memory in bytes. |
+| 'L'          | model       | 1 : GRIS5A with DKb, 2, 3 : GRIS5A w/o DKb, 4 : No2, 5 : No3 |
+| 'M'          | version     | e.g. 1.1.0.2                                                 |
+| 'N'          | device data | Lists the device data stored in the EEPROM                   |
 
 
 
