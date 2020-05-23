@@ -46,38 +46,40 @@ The SoftDBb is an emulation of the GRIS5A DKb control hardware which is built wi
 
 ##### Mode Manual Motion
 
-| Dec | Hex | 7    | 6    | 5    | 4    | 3    | Name GRIS5A | Description GRIS5A     | Name No2 | Desc. No2 |
-| ------------ | -------------- | ---- | ---- | ---- | ---- | ---- | ---- | ----------------------- | ----------------------- | ----------------------- |
-| 1            | 01         | 0    | 0    | 0    | 0    | 0    | GAL  | Gating Left step        | GL | . |
-| 9 | 09 | 0    | 0    | 0    | 0    | 1    | GAT  | Gating Top step         | GT       | . |
-| 17 | 11 | 0    | 0    | 0    | 1    | 0    | GAB  | Gating Bottom step      | GB   | .     |
-| 25 | 19 | 0    | 0    | 0    | 1    | 1    | GAR  | Gating Right step       | GR  | .      |
-| 33 | 21 | 0    | 0    | 1    | 0    | 0    | FP7  | step size 7             | .            | .            |
-| 41 | 29 | 0    | 0    | 1    | 0    | 1    | FP6  | step size 6             | .            | .            |
-| 49 | 31 | 0    | 0    | 1    | 1    | 0    | FP5  | step size 5             | .            | .            |
-| 57 | 39 | 0    | 0    | 1    | 1    | 1    | FP8  | step size 8             | .            | .            |
-| 65 | 41 | 0    | 1    | 0    | 0    | 0    | RLB  | Right Lower Bottom step | RB | Right Bottom step |
-| 73 | 49 | 0    | 1    | 0    | 0    | 1    | RLR  | Right Lower Right step  | RR | Right Right step |
-| 81 | 51 | 0    | 1    | 0    | 1    | 0    | RLL  | Right Lower Left step   | RL | Right Left Step |
-| 89 | 59 | 0    | 1    | 0    | 1    | 1    | RLT  | Right Lower Top step    | RT  | Right Top step |
-| 97 | 61 | 0    | 1    | 1    | 0    | 0    | RUR  | Right Upper Right step  |  | not used |
-| 105 | 69 | 0    | 1    | 1    | 0    | 1    | RUL  | Right Upper Left step   |  | not used |
-| 113 | 71 | 0    | 1    | 1    | 1    | 0    | RUT  | Right Upper Top step    |  | not used |
-| 121 | 79 | 0    | 1    | 1    | 1    | 1    | RUB  | Right Upper Bottom step |  | not used |
-| 129 | 81 | 1    | 0    | 0    | 0    | 0    | FP4  | step size 4             | .            | .            |
-| 137 | 89 | 1    | 0    | 0    | 0    | 1    | FP3  | step size 3             | .            | .            |
-| 145 | 91 | 1    | 0    | 0    | 1    | 0    | FP2  | step size 2             | .            | .            |
-| 153 | 99 | 1    | 0    | 0    | 1    | 1    | FP1  | step size 1             | .            | .            |
-| 161 | A1 | 1    | 0    | 1    | 0    | 0    | FRM  | Mode Remote             | .            | .            |
-| 169 | A9 | 1    | 0    | 1    | 0    | 1    | FPS  | Mode Preset             | ,            | ,            |
-| 193 | C1 | 1    | 1    | 0    | 0    | 0    | LLB  | Left Lower Bottom       | LB    | Left Bottom step |
-| 201 | C9 | 1    | 1    | 0    | 0    | 1    | LLR  | Left Lower Right        | LR      | Left Right step |
-| 209 | D1 | 1    | 1    | 0    | 1    | 0    | LLL  | Left Lower Left         | LL       | Left Left step |
-| 217 | D9 | 1    | 1    | 0    | 1    | 1    | LLT  | Left Lower Top          | LT        | Left Top step |
-| 225 | E1 | 1    | 1    | 1    | 0    | 0    | LUR  | Left Upper Right        |         | not used |
-| 233 | E9 | 1    | 1    | 1    | 0    | 1    | LUL  | Left Upper Left         |          | not used |
-| 241 | F1 | 1    | 1    | 1    | 1    | 0    | LUT  | Left Upper Top          |           | not used  |
-| 249 | F9 | 1    | 1    | 1    | 1    | 1    | LUB  | Left Upper Bottom       |        | not used |
+| Dec | Hex | 7    | 6    | 5    | 4    | 3    | Name GRIS5A | Description GRIS5A     | Name No2 | Desc. No2 | Name N3 | Desc. No3 |
+| ------------ | -------------- | ---- | ---- | ---- | ---- | ---- | ---- | ----------------------- | ----------------------- | ----------------------- | ----------------------- | ----------------------- |
+| 1            | 01         | 0    | 0    | 0    | 0    | 0    | GAL  | Gating Left step        | GL | ... | GAL | ... |
+| 9 | 09 | 0    | 0    | 0    | 0    | 1    | GAT  | Gating Top step         | GT       | ... | GAT | ... |
+| 17 | 11 | 0    | 0    | 0    | 1    | 0    | GAB  | Gating Bottom step      | GB   | ...  | GAB  | ...  |
+| 25 | 19 | 0    | 0    | 0    | 1    | 1    | GAR  | Gating Right step       | GR  | ...   | GAR   | ...   |
+| 33 | 21 | 0    | 0    | 1    | 0    | 0    | FP7  | step size 7             | -           | -            | -           | -           |
+| 41 | 29 | 0    | 0    | 1    | 0    | 1    | FP6  | step size 6             | -           | -            | -           | -           |
+| 49 | 31 | 0    | 0    | 1    | 1    | 0    | FP5  | step size 5             | -            | -            | -           | -           |
+| 57 | 39 | 0    | 0    | 1    | 1    | 1    | FP8  | step size 8             | -            | -            | -           | -           |
+| 65 | 41 | 0    | 1    | 0    | 0    | 0    | RLB  | Right Lower Bottom step | RB | Right Bottom | LOB | Lower Bottom |
+| 73 | 49 | 0    | 1    | 0    | 0    | 1    | RLR  | Right Lower Right step  | RR | Right Right | LOR | Lower Right |
+| 81 | 51 | 0    | 1    | 0    | 1    | 0    | RLL  | Right Lower Left step   | RL | Right Left | LOL | Lower Left |
+| 89 | 59 | 0    | 1    | 0    | 1    | 1    | RLT  | Right Lower Top step    | RT  | Right Top | LOT | Lower Top |
+| 97 | 61 | 0    | 1    | 1    | 0    | 0    | RUR  | Right Upper Right step  | - | - | - | - |
+| 105 | 69 | 0    | 1    | 1    | 0    | 1    | RUL  | Right Upper Left step   | - | - | - | - |
+| 113 | 71 | 0    | 1    | 1    | 1    | 0    | RUT  | Right Upper Top step    | - | - | - | - |
+| 121 | 79 | 0    | 1    | 1    | 1    | 1    | RUB  | Right Upper Bottom step | - | - | - | - |
+| 129 | 81 | 1    | 0    | 0    | 0    | 0    | FP4  | step size 4             | -            | -            | -           | -           |
+| 137 | 89 | 1    | 0    | 0    | 0    | 1    | FP3  | step size 3             | -            | -            | -           | -           |
+| 145 | 91 | 1    | 0    | 0    | 1    | 0    | FP2  | step size 2             | -            | -            | -           | -           |
+| 153 | 99 | 1    | 0    | 0    | 1    | 1    | FP1  | step size 1             | -            | -            | -           | -           |
+| 161 | A1 | 1    | 0    | 1    | 0    | 0    | FRM  | Mode Remote             | -            | -            | -           | -           |
+| 169 | A9 | 1    | 0    | 1    | 0    | 1    | FPS  | Mode Preset             | -           | -            | -           | -           |
+| 193 | C1 | 1    | 1    | 0    | 0    | 0    | LLB  | Left Lower Bottom step  | LB    | Left Bottom | UPB | Upper Bottom |
+| 201 | C9 | 1    | 1    | 0    | 0    | 1    | LLR  | Left Lower Right step  | LR      | Left Right | UPR | Upper Right |
+| 209 | D1 | 1    | 1    | 0    | 1    | 0    | LLL  | Left Lower Left step    | LL       | Left Left | UPL | Upper Left |
+| 217 | D9 | 1    | 1    | 0    | 1    | 1    | LLT  | Left Lower Top step   | LT        | Left Top | UPT | Upper Top |
+| 225 | E1 | 1    | 1    | 1    | 0    | 0    | LUR  | Left Upper Right step   | - | - | - | - |
+| 233 | E9 | 1    | 1    | 1    | 0    | 1    | LUL  | Left Upper Left step    | - | - | - | - |
+| 241 | F1 | 1    | 1    | 1    | 1    | 0    | LUT  | Left Upper Top step     | - | -  | - | - |
+| 249 | F9 | 1    | 1    | 1    | 1    | 1    | LUB  | Left Upper Bottom step  | - | - | - | - |
+
+Legend: "-" : not used, "..." as already defined
 
 ##### Mode Preset
 
