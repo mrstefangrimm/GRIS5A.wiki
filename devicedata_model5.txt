@@ -3,7 +3,7 @@
 #  ***Use caution when calibrating the phantom. Hitting the physical limits can permanently damage your servo.***
 #
 #  *Each servo motor needs to be calibrated individually.
-#   The calibration data in this file is set to default values [180, 520] which in in pulse length are [660, 2260] ms.*
+#   By default, the values are set to [150, 507] which in pulse length are [660, 2260] ms.*
 #
 # (C) Stefan Grimm, release to public domain.
 
@@ -24,7 +24,7 @@ Lung m5
  0
 # 1 (Lower LNG)
  507
- -1.4
+-1.4
  0
  0
 # 2 (Gating LNG)
@@ -46,15 +46,15 @@ Lung m5
  0
 
 # Offset
-# 0 (Left LNG)
+# 0 (Upper LNG)
  0
-# 1 (Right LNG)
+# 1 (Lower LNG)
  0
 # 2 (Gating LNG)
  0
-# 3 (Left RTN)
+# 3 (Upper RTN)
  0
-# 4 (Right RTN)
+# 4 (Lower RTN)
  0
 # 5 (Gating RTN)
  0
